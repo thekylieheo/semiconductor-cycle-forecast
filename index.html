@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>반도체 사이클 전망 — AI 슈퍼사이클은 얼마나 갈 것인가 (2026)</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+:root{
+  --neon:#00FF88;--blue:#3B5FFF;--purple:#B388FF;--cyan:#00E5FF;
+  --warn:#FFD700;--red:#FF5252;--orange:#FF9100;
+  --bg:#04060F;--card:rgba(255,255,255,.035);--cb:rgba(255,255,255,.07);
+  --t:#B0B8CC;--b:#FFFFFF;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--t);overflow-x:hidden;line-height:1.7;}
+.bg-orbs{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+.orb{position:absolute;border-radius:50%;filter:blur(110px);opacity:.1;animation:of 26s ease-in-out infinite;}
+.orb:nth-child(1){width:600px;height:600px;background:var(--neon);top:-12%;left:-8%;}
+.orb:nth-child(2){width:500px;height:500px;background:var(--purple);top:45%;right:-6%;animation-delay:-8s;}
+.orb:nth-child(3){width:400px;height:400px;background:var(--blue);bottom:-10%;left:25%;animation-delay:-16s;}
+.orb:nth-child(4){width:350px;height:350px;background:var(--cyan);top:20%;left:50%;animation-delay:-4s;}
+@keyframes of{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(35px,-45px) scale(1.1);}66%{transform:translate(-30px,35px) scale(.92);}}
+.ctn{max-width:1100px;margin:0 auto;padding:0 20px;position:relative;z-index:1;}
+section{padding:80px 0;}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 20px;}
+.hero-c{max-width:880px;}
+.badge{display:inline-block;padding:8px 24px;border-radius:50px;background:linear-gradient(135deg,var(--neon),var(--cyan));font-size:.78rem;font-weight:700;color:#000;margin-bottom:22px;letter-spacing:1.5px;text-transform:uppercase;}
+.hero h1{font-size:clamp(1.8rem,5vw,3.3rem);font-weight:900;color:var(--b);line-height:1.3;margin-bottom:18px;}
+.hero h1 .hl{background:linear-gradient(135deg,var(--neon),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero p{font-size:1.05rem;color:rgba(255,255,255,.4);max-width:680px;margin:0 auto 30px;}
+.hero-kv{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.hk{padding:14px 22px;border-radius:14px;background:var(--card);border:1px solid var(--cb);text-align:center;min-width:130px;}
+.hk .hkv{font-size:1.4rem;font-weight:900;} .hk .hkl{font-size:.62rem;color:rgba(255,255,255,.3);margin-top:2px;}
+
+.sl{display:inline-block;padding:6px 18px;border-radius:30px;font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;background:linear-gradient(135deg,var(--neon),var(--cyan));color:#000;}
+.st{font-size:clamp(1.4rem,3.5vw,2.2rem);font-weight:900;color:var(--b);margin-bottom:12px;line-height:1.3;}
+.sd{font-size:.88rem;color:rgba(255,255,255,.38);margin-bottom:36px;max-width:700px;}
+
+.card{background:var(--card);border:1px solid var(--cb);border-radius:18px;padding:26px;backdrop-filter:blur(8px);transition:transform .3s;}
+.card:hover{transform:translateY(-2px);}
+
+/* Cycle Timeline */
+.tl{position:relative;padding-left:50px;}
+.tl::before{content:'';position:absolute;left:20px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--red),var(--orange),var(--warn),var(--neon),var(--cyan));}
+.tl-i{position:relative;margin-bottom:28px;}
+.tl-i::before{content:'';position:absolute;left:-34px;top:8px;width:12px;height:12px;border-radius:50%;border:3px solid var(--bg);}
+.tl-i.down::before{background:var(--red);} .tl-i.up::before{background:var(--neon);} .tl-i.current::before{background:var(--cyan);width:16px;height:16px;left:-36px;top:6px;box-shadow:0 0 12px var(--cyan);}
+.tl-i .tl-date{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;}
+.tl-i.down .tl-date{color:var(--red);} .tl-i.up .tl-date{color:var(--neon);} .tl-i.current .tl-date{color:var(--cyan);}
+.tl-i h4{font-size:1rem;font-weight:700;color:var(--b);margin-bottom:4px;}
+.tl-i p{font-size:.8rem;color:rgba(255,255,255,.45);}
+
+/* Bars */
+.bc{margin-bottom:11px;} .br{display:flex;justify-content:space-between;margin-bottom:4px;}
+.bl{font-size:.8rem;font-weight:500;color:var(--b);} .bv{font-size:.8rem;font-weight:700;}
+.bt{height:10px;background:rgba(255,255,255,.04);border-radius:10px;overflow:hidden;}
+.bf{height:100%;border-radius:10px;width:0;transition:width 1.6s cubic-bezier(.25,.46,.45,.94);}
+
+/* Phase Gauge */
+.gauge-wrap{text-align:center;margin:30px 0;}
+.gauge{display:inline-block;position:relative;width:300px;height:160px;}
+.gauge-bg{width:300px;height:150px;border-radius:150px 150px 0 0;background:conic-gradient(from 180deg at 50% 100%,var(--neon) 0deg,var(--warn) 90deg,var(--red) 180deg);overflow:hidden;}
+.gauge-mask{position:absolute;bottom:0;left:20px;width:260px;height:130px;border-radius:130px 130px 0 0;background:var(--bg);}
+.gauge-needle{position:absolute;bottom:0;left:50%;width:3px;height:120px;background:var(--b);transform-origin:bottom center;transform:rotate(-30deg);border-radius:3px;transition:transform 2s ease;}
+.gauge-dot{position:absolute;bottom:-4px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--b);transform:translateX(-50%);}
+.gauge-labels{display:flex;justify-content:space-between;margin-top:8px;padding:0 10px;}
+.gauge-labels span{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;}
+
+/* Scenario Cards */
+.sc-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;}
+.sc{padding:24px 18px;border-radius:16px;text-align:center;background:var(--card);border:1px solid var(--cb);}
+.sc .scl{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:6px;}
+.sc .scp{font-size:1.6rem;font-weight:900;margin-bottom:4px;}
+.sc .scu{font-size:.75rem;font-weight:700;margin-bottom:8px;}
+.sc .scd{font-size:.73rem;color:rgba(255,255,255,.4);line-height:1.5;}
+
+/* Indicator Cards */
+.ind-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;}
+.ind{padding:22px;border-radius:16px;background:var(--card);border:1px solid var(--cb);}
+.ind .ind-i{font-size:1.2rem;margin-bottom:6px;}
+.ind h4{font-size:.9rem;font-weight:700;color:var(--b);margin-bottom:4px;}
+.ind p{font-size:.76rem;color:rgba(255,255,255,.4);}
+.ind .ind-stat{margin-top:10px;display:flex;justify-content:space-between;padding:8px 12px;background:rgba(255,255,255,.03);border-radius:8px;}
+.ind .ind-stat .is-l{font-size:.7rem;color:rgba(255,255,255,.3);} .ind .ind-stat .is-v{font-size:.82rem;font-weight:700;}
+
+/* Risk Meter */
+.risk-row{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.risk-label{width:160px;font-size:.82rem;font-weight:600;color:var(--b);}
+.risk-bar{flex:1;height:8px;background:rgba(255,255,255,.04);border-radius:8px;overflow:hidden;}
+.risk-fill{height:100%;border-radius:8px;width:0;transition:width 1.5s ease;}
+
+/* Verdict */
+.verdict{padding:50px 30px;text-align:center;border-radius:24px;border:1px solid rgba(0,255,136,.15);background:linear-gradient(135deg,rgba(0,255,136,.04),rgba(0,229,255,.03));}
+.verdict .vl{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:3px;margin-bottom:14px;}
+.verdict h2{font-size:clamp(1.3rem,3.5vw,2rem);font-weight:900;color:var(--b);margin-bottom:14px;line-height:1.4;}
+.verdict p{font-size:.88rem;color:rgba(255,255,255,.48);max-width:650px;margin:0 auto;}
+
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:768px){.sc-g{grid-template-columns:1fr;} .ind-g{grid-template-columns:1fr;} .hero-kv{gap:10px;} .hk{min-width:100px;padding:10px 14px;}}
+</style>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb"></div><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+
+<!-- HERO -->
+<div class="hero">
+<div class="hero-c fade-up">
+  <div class="badge">Semiconductor Cycle Forecast 2026</div>
+  <h1><span class="hl">AI 반도체 슈퍼사이클</span><br>얼마나 더 갈 것인가?</h1>
+  <p>사이클 시계는 "후반기"를 가리키지만, 모든 선행지표는 "중반기"를 말합니다. 역사상 유례없는 이 괴리의 진실과 사이클 피크 타이밍을 분석합니다.</p>
+  <div class="hero-kv">
+    <div class="hk"><div class="hkv" style="color:var(--neon);">$1.3T</div><div class="hkl">2026 반도체 시장 규모</div></div>
+    <div class="hk"><div class="hkv" style="color:var(--cyan);">30개월</div><div class="hkl">현재 업사이클 기간</div></div>
+    <div class="hk"><div class="hkv" style="color:var(--warn);">$587B+</div><div class="hkl">2026 하이퍼스케일러 AI CapEx</div></div>
+    <div class="hk"><div class="hkv" style="color:var(--purple);">+79%</div><div class="hkl">Q1 2026 YoY 성장률</div></div>
+  </div>
+</div>
+</div>
+
+<!-- SECTION 1: 역대 사이클 타임라인 -->
+<section>
+<div class="ctn">
+  <div class="fade-up">
+    <div class="sl">Historical Cycles</div>
+    <div class="st">반도체 사이클 역사 (2000~현재)</div>
+    <div class="sd">평균 업사이클 2~3년, 다운사이클 12~18개월. 현재 업사이클은 30개월째로 역대 최장급</div>
+  </div>
+  <div class="card fade-up">
+    <div class="tl">
+      <div class="tl-i up"><div class="tl-date">1998~2000 — 업사이클 (닷컴 붐)</div><h4>IT 투자 폭증 → 반도체 매출 사상 최고</h4><p>인터넷 혁명과 통신 인프라 투자로 2년간 급성장</p></div>
+      <div class="tl-i down"><div class="tl-date">2000~2002 — 다운사이클 (18개월)</div><h4>닷컴 버블 붕괴 → 매출 -30% 폭락</h4><p>과잉투자와 재고 조정. 텔레콤 기업 연쇄 파산</p></div>
+      <div class="tl-i up"><div class="tl-date">2003~2007 — 업사이클 (4년)</div><h4>모바일 + PC 성장기</h4><p>스마트폰 태동기, PC 보급 확대로 장기 성장</p></div>
+      <div class="tl-i down"><div class="tl-date">2007~2009 — 다운사이클 (18개월)</div><h4>글로벌 금융위기 → 매출 -25%, SOXX -70%</h4><p>금융 시스템 붕괴로 모든 수요 동시 위축</p></div>
+      <div class="tl-i up"><div class="tl-date">2009~2018 — 장기 업사이클 (9년)</div><h4>모바일 + 클라우드 혁명</h4><p>스마트폰 대중화, 클라우드 인프라 투자 확대. 중간 조정은 있었으나 장기 상승세</p></div>
+      <div class="tl-i down"><div class="tl-date">2018~2019 — 다운사이클 (12개월)</div><h4>메모리 과잉공급 → 가격 40-50% 폭락</h4><p>DRAM/NAND 과잉 투자, 미중 무역전쟁 시작</p></div>
+      <div class="tl-i up"><div class="tl-date">2019~2022 — 업사이클 (3년)</div><h4>코로나 디지털 전환</h4><p>재택근무, 게임, 클라우드 수요 폭증 → 글로벌 칩 부족 사태</p></div>
+      <div class="tl-i down"><div class="tl-date">2022~2023 — 다운사이클 (18개월)</div><h4>코로나 후 재고조정 → 매출 -20%, SOXX -49%</h4><p>이중 발주 해소, 금리 인상, 중국 봉쇄</p></div>
+      <div class="tl-i current"><div class="tl-date">2023 중반~현재 — AI 슈퍼사이클 (30개월째)</div><h4>AI가 만든 전례 없는 슈퍼사이클</h4><p>ChatGPT 이후 AI 인프라 투자 폭발. 분기 매출 $299B 돌파. HBM 공급 부족. 메모리 가격 폭등</p></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECTION 2: 현재 위치 - 게이지 -->
+<section>
+<div class="ctn">
+  <div class="fade-up">
+    <div class="sl">Where Are We Now?</div>
+    <div class="st">사이클의 어디에 있는가?</div>
+    <div class="sd">사이클 시계와 선행지표 사이의 역사적 괴리 — 이것이 이 분석의 핵심입니다</div>
+  </div>
+
+  <div class="card fade-up" style="text-align:center;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;text-align:left;">
+      <div style="padding:20px;background:rgba(255,82,82,.04);border-radius:14px;border:1px solid rgba(255,82,82,.15);">
+        <div style="font-size:.75rem;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">"후반기" 신호 (사이클 시계)</div>
+        <ul style="font-size:.82rem;color:rgba(255,255,255,.5);list-style:none;padding:0;line-height:2;">
+          <li>• 업사이클 30개월 — 역대 최장급 도달</li>
+          <li>• 매출총이익률 68-81% — 역대 피크 수준</li>
+          <li>• 주가 200-800% YTD 상승</li>
+          <li>• 메모리 가격 YoY +171% 급등</li>
+        </ul>
+      </div>
+      <div style="padding:20px;background:rgba(0,255,136,.04);border-radius:14px;border:1px solid rgba(0,255,136,.15);">
+        <div style="font-size:.75rem;font-weight:700;color:var(--neon);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">"중반기" 신호 (선행지표)</div>
+        <ul style="font-size:.82rem;color:rgba(255,255,255,.5);list-style:none;padding:0;line-height:2;">
+          <li>• 재고 수준 2-4주 (역대 피크 시 15-31주)</li>
+          <li>• DRAM 현물-계약 프리미엄 76-172%</li>
+          <li>• 하이퍼스케일러 백로그 $1.1T+ (12-18개월치)</li>
+          <li>• HBM 공급 부족 2027년까지 확대 전망</li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top:24px;padding:16px;background:rgba(0,229,255,.06);border-radius:12px;border:1px solid rgba(0,229,255,.15);">
+      <p style="font-size:.85rem;color:rgba(255,255,255,.6);"><strong style="color:var(--cyan);">핵심 판단:</strong> 사이클 시계(기간)는 "후반기"이나, 실제 선행지표(재고·가격·백로그)는 "중반기"를 가리킵니다. 이 괴리는 이번 사이클이 <strong>구조적으로 이전과 다르기 때문</strong>입니다. AI라는 단일 수요가 전례 없이 집중되어 있고, 장기 계약 기반 수요가 사이클을 연장하고 있습니다.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECTION 3: 시장 규모 폭발 -->
+<section>
+<div class="ctn">
+  <div class="fade-up">
+    <div class="sl">Market Explosion</div>
+    <div class="st">반도체 시장 규모의 폭발적 성장</div>
+  </div>
+  <div class="card fade-up">
+    <div class="bc"><div class="br"><span class="bl">2023 (다운사이클 저점)</span><span class="bv" style="color:var(--red);">$527B</span></div><div class="bt"><div class="bf" data-width="40" style="background:var(--red);"></div></div></div>
+    <div class="bc"><div class="br"><span class="bl">2024</span><span class="bv" style="color:var(--orange);">$627B (+19%)</span></div><div class="bt"><div class="bf" data-width="48" style="background:var(--orange);"></div></div></div>
+    <div class="bc"><div class="br"><span class="bl">2025</span><span class="bv" style="color:var(--warn);">$843B (+26%)</span></div><div class="bt"><div class="bf" data-width="65" style="background:var(--warn);"></div></div></div>
+    <div class="bc"><div class="br"><span class="bl">2026E (Gartner)</span><span class="bv" style="color:var(--neon);">$1.3T+ (+64%)</span></div><div class="bt"><div class="bf" data-width="100" style="background:linear-gradient(90deg,var(--neon),var(--cyan));"></div></div></div>
+    <div style="margin-top:14px;font-size:.78rem;color:rgba(255,255,255,.4);">Q1 2026 단일 분기 $299B — 40년 WSTS 데이터 사상 최대 분기 성장률(QoQ +25%, YoY +79%)</div>
+  </div>
+
+  <!-- Two-Tier Market -->
+  <div class="card fade-up" style="margin-top:24px;">
+    <h3 style="font-size:1rem;font-weight:700;color:var(--b);margin-bottom:14px;">"두 개의 반도체 시장" — 극단적 양극화</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div style="padding:18px;background:rgba(0,255,136,.04);border-radius:12px;border:1px solid rgba(0,255,136,.15);text-align:center;">
+        <div style="font-size:.65rem;color:var(--neon);font-weight:700;text-transform:uppercase;letter-spacing:1px;">AI + 메모리 (상위 10%)</div>
+        <div style="font-size:2rem;font-weight:900;color:var(--neon);margin:8px 0;">+49%</div>
+        <div style="font-size:.78rem;color:rgba(255,255,255,.4);">Q1 매출 $208B / 전체의 70%<br>NVIDIA+메모리 5사가 독식</div>
+      </div>
+      <div style="padding:18px;background:rgba(255,82,82,.04);border-radius:12px;border:1px solid rgba(255,82,82,.15);text-align:center;">
+        <div style="font-size:.65rem;color:var(--red);font-weight:700;text-transform:uppercase;letter-spacing:1px;">나머지 90% 기업</div>
+        <div style="font-size:2rem;font-weight:900;color:var(--red);margin:8px 0;">+1%</div>
+        <div style="font-size:.78rem;color:rgba(255,255,255,.4);">사실상 제로 성장<br>8개 기업은 역성장 중</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECTION 4: AI CapEx 지속가능성 -->
+<section>
+<div class="ctn">
+  <div class="fade-up">
+    <div class="sl">AI CapEx Engine</div>
+    <div class="st">하이퍼스케일러 AI 투자 — 사이클의 엔진</div>
+    <div class="sd">2026년 AI 인프라 투자 $587-670B. 2025년 대비 거의 2배. 하지만 ROI는?</div>
+  </div>
+
+  <div class="card fade-up" style="margin-bottom:20px;">
+    <h3 style="font-size:1rem;font-weight:700;color:var(--b);margin-bottom:14px;">2026년 하이퍼스케일러 AI CapEx</h3>
+    <div class="bc"><div class="br"><span class="bl">Amazon</span><span class="bv" style="color:var(--neon);">$200B</span></div><div class="bt"><div class="bf" data-width="100" style="background:linear-gradient(90deg,#FF9900,var(--warn));"></div></div></div>
+    <div class="bc"><div class="br"><span class="bl">Google</span><span class="bv" style="color:var(--cyan);">$175-185B</span></div><div class="bt"><div class="bf" data-width="90" style="background:linear-gradient(90deg,#4285F4,var(--cyan));"></div></div></div>
+    <div class="bc"><div class="br"><span class="bl">Meta</span><span class="bv" style="color:var(--blue);">$115-135B</span></div><div class="bt"><div class="bf" data-width="65" style="background:var(--blue);"></div></div></div>
+    <div class="bc"><div class="br"><span class="bl">Microsoft</span><span class="bv" style="color:var(--purple);">$97-150B</span></div><div class="bt"><div class="bf" data-width="60" style="background:var(--purple);"></div></div></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;" class="fade-up">
+    <div class="card" style="border-left:3px solid var(--neon);">
+      <h4 style="font-size:.9rem;font-weight:700;color:var(--neon);margin-bottom:8px;">사이클 연장 요인</h4>
+      <ul style="font-size:.78rem;color:rgba(255,255,255,.45);list-style:none;padding:0;line-height:2;">
+        <li>• 클라우드 백로그 $1.1T+ (12-18개월 수요)</li>
+        <li>• 추론(inference)이 훈련(training) 추월 → 지속적 수요</li>
+        <li>• 전력이 병목. 실리콘이 아닌 전력이 제약</li>
+        <li>• CHIPS Act, EU Chips Act 등 정부 보조금</li>
+      </ul>
+    </div>
+    <div class="card" style="border-left:3px solid var(--red);">
+      <h4 style="font-size:.9rem;font-weight:700;color:var(--red);margin-bottom:8px;">사이클 단축 요인</h4>
+      <ul style="font-size:.78rem;color:rgba(255,255,255,.45);list-style:none;padding:0;line-height:2;">
+        <li>• AI 투자 기업의 95%가 아직 수익 미달성 (MIT)</li>
+        <li>• ROI 증명 실패 시 CapEx 동결 가능성</li>
+        <li>• Broadcom 6월 실적 미스 → SOXX -10% (경고 신호)</li>
+        <li>• 메모리 가격 급등이 비AI 수요를 11-13% 파괴 중</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECTION 5: 메모리 사이클 심층 분석 -->
+<section>
+<div class="ctn">
+  <div class="fade-up">
+    <div class="sl">Memory Deep Dive</div>
+    <div class="st">메모리 사이클 — "멤플레이션"의 시대</div>
+    <div class="sd">DRAM 가격 YoY +171%. NAND 가격 +234%. 의미 있는 가격 안정은 2027년 하반기 이후 예상</div>
+  </div>
+
+  <div class="card fade-up" style="margin-bottom:20px;">
+    <h3 style="font-size:1rem;font-weight:700;color:var(--b);margin-bottom:14px;">메모리 매출 폭발</h3>
+    <div class="bc"><div class="br"><span class="bl">2025 메모리 전체 매출</span><span class="bv" style="color:var(--purple);">$226B</span></div><div class="bt"><div class="bf" data-width="29" style="background:var(--purple);"></div></div></div>
+    <div class="bc"><div class="br"><span class="bl">2026E DRAM 매출</span><span class="bv" style="color:var(--cyan);">$419B</span></div><div class="bt"><div class="bf" data-width="53" style="background:var(--cyan);"></div></div></div>
+    <div class="bc"><div class="br"><span class="bl">2026E 메모리 전체</span><span class="bv" style="color:var(--neon);">$595B (+163%)</span></div><div class="bt"><div class="bf" data-width="75" style="background:linear-gradient(90deg,var(--cyan),var(--neon));"></div></div></div>
+    <div class="bc"><div class="br"><span class="bl">2027E 메모리 전체</span><span class="bv" style="color:var(--warn);">$790B</span></div><div class="bt"><div class="bf" data-width="100" style="background:linear-gradient(90deg,var(--neon),var(--warn));"></div></div></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;" class="fade-up">
+    <div class="card" style="text-align:center;padding:18px;">
+      <div style="font-size:.6rem;color:rgba(255,255,255,.3);text-transform:uppercase;">DRAM 가격 변동 (2026)</div>
+      <div style="font-size:1.8rem;font-weight:900;color:var(--warn);margin:6px 0;">+125%</div>
+      <div style="font-size:.7rem;color:rgba(255,255,255,.35);">Gartner 연간 전망</div>
+    </div>
+    <div class="card" style="text-align:center;padding:18px;">
+      <div style="font-size:.6rem;color:rgba(255,255,255,.3);text-transform:uppercase;">NAND 가격 변동 (2026)</div>
+      <div style="font-size:1.8rem;font-weight:900;color:var(--orange);margin:6px 0;">+234%</div>
+      <div style="font-size:.7rem;color:rgba(255,255,255,.35);">Gartner 연간 전망</div>
+    </div>
+    <div class="card" style="text-align:center;padding:18px;">
+      <div style="font-size:.6rem;color:rgba(255,255,255,.3);text-transform:uppercase;">HBM 시장 (2028E)</div>
+      <div style="font-size:1.8rem;font-weight:900;color:var(--cyan);margin:6px 0;">$100B</div>
+      <div style="font-size:.7rem;color:rgba(255,255,255,.35);">2025 $35B → CAGR 40%</div>
+    </div>
+    <div class="card" style="text-align:center;padding:18px;">
+      <div style="font-size:.6rem;color:rgba(255,255,255,.3);text-transform:uppercase;">가격 안정화 시점</div>
+      <div style="font-size:1.8rem;font-weight:900;color:var(--red);margin:6px 0;">2027 말</div>
+      <div style="font-size:.7rem;color:rgba(255,255,255,.35);">Gartner 전망</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECTION 6: 피크 타이밍 예측 -->
+<section>
+<div class="ctn">
+  <div class="fade-up">
+    <div class="sl">Peak Timing Prediction</div>
+    <div class="st">사이클 피크 타이밍 — 확률별 시나리오</div>
+    <div class="sd">기대값 기준 피크 시점: 2027년 상반기</div>
+  </div>
+
+  <div class="sc-g fade-up">
+    <div class="sc" style="border-color:rgba(0,255,136,.3);">
+      <div class="scl" style="color:var(--neon);">Extended Supercycle</div>
+      <div class="scp" style="color:var(--neon);">2027 하반기~</div>
+      <div class="scu" style="color:var(--neon);">확률 35%</div>
+      <div class="scd">엔터프라이즈 AI 본격 전개<br>추론 수요가 훈련 초과<br>HBM 부족 2028년까지 지속<br>로봇·자율주행 등 2차 수요파<br>메모리 업체 투자 절제</div>
+    </div>
+    <div class="sc" style="border-color:rgba(0,229,255,.3);">
+      <div class="scl" style="color:var(--cyan);">Base Case</div>
+      <div class="scp" style="color:var(--cyan);">2027 상반기</div>
+      <div class="scu" style="color:var(--cyan);">확률 40%</div>
+      <div class="scd">HBM 공급 제약 완화<br>하이퍼스케일러 CapEx 한 자릿수 성장으로 감속<br>메모리 가격 정상화 시작<br>실적 성장 둔화 → 멀티플 조정</div>
+    </div>
+    <div class="sc" style="border-color:rgba(255,215,0,.3);">
+      <div class="scl" style="color:var(--warn);">Early Peak</div>
+      <div class="scp" style="color:var(--warn);">2026 하반기</div>
+      <div class="scu" style="color:var(--warn);">확률 20%</div>
+      <div class="scd">AI ROI 실망 → CapEx 동결<br>매크로 경기 침체<br>관세 전쟁 수요 절벽<br>Broadcom 실적 미스가<br>첫 번째 균열 신호</div>
+    </div>
+    <div class="sc" style="border-color:rgba(255,82,82,.3);">
+      <div class="scl" style="color:var(--red);">Severe Bust</div>
+      <div class="scp" style="color:var(--red);">이미 피크</div>
+      <div class="scu" style="color:var(--red);">확률 5%</div>
+      <div class="scd">현재 데이터와 부합하지 않음<br>가격·수요·백로그 모두<br>가속 중으로 이 시나리오는<br>극히 낮은 확률</div>
+    </div>
+  </div>
+
+  <div class="card fade-up" style="margin-top:24px;text-align:center;padding:30px;border:1px solid rgba(0,229,255,.2);background:rgba(0,229,255,.03);">
+    <div style="font-size:.7rem;font-weight:700;color:var(--cyan);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;">Probability-Weighted Peak</div>
+    <div style="font-size:2.5rem;font-weight:900;color:var(--b);">2027년 Q1~Q2</div>
+    <div style="font-size:.85rem;color:rgba(255,255,255,.45);margin-top:8px;">확률 가중 예상 피크 시점. 현재 기준으로 <strong style="color:var(--cyan);">6~12개월의 업사이클이 남아있을 가능성이 가장 높습니다.</strong></div>
+  </div>
+</div>
+</section>
+
+<!-- SECTION 7: 다운턴 리스크 미터 -->
+<section>
+<div class="ctn">
+  <div class="fade-up">
+    <div class="sl">Risk Assessment</div>
+    <div class="st">사이클 종료 리스크 요인별 위험도</div>
+  </div>
+  <div class="card fade-up">
+    <div class="risk-row"><span class="risk-label">AI CapEx 둔화</span><div class="risk-bar"><div class="risk-fill" data-width="65" style="background:linear-gradient(90deg,var(--warn),var(--orange));"></div></div><span class="bv" style="color:var(--orange);min-width:40px;text-align:right;">65%</span></div>
+    <div class="risk-row"><span class="risk-label">메모리 과잉공급</span><div class="risk-bar"><div class="risk-fill" data-width="45" style="background:linear-gradient(90deg,var(--warn),var(--orange));"></div></div><span class="bv" style="color:var(--warn);min-width:40px;text-align:right;">45%</span></div>
+    <div class="risk-row"><span class="risk-label">AI ROI 실망</span><div class="risk-bar"><div class="risk-fill" data-width="55" style="background:linear-gradient(90deg,var(--orange),var(--red));"></div></div><span class="bv" style="color:var(--orange);min-width:40px;text-align:right;">55%</span></div>
+    <div class="risk-row"><span class="risk-label">지정학적 리스크</span><div class="risk-bar"><div class="risk-fill" data-width="50" style="background:linear-gradient(90deg,var(--warn),var(--orange));"></div></div><span class="bv" style="color:var(--warn);min-width:40px;text-align:right;">50%</span></div>
+    <div class="risk-row"><span class="risk-label">매크로 경기침체</span><div class="risk-bar"><div class="risk-fill" data-width="30" style="background:var(--neon);"></div></div><span class="bv" style="color:var(--neon);min-width:40px;text-align:right;">30%</span></div>
+    <div class="risk-row"><span class="risk-label">기술 효율화 (DeepSeek)</span><div class="risk-bar"><div class="risk-fill" data-width="35" style="background:linear-gradient(90deg,var(--neon),var(--warn));"></div></div><span class="bv" style="color:var(--warn);min-width:40px;text-align:right;">35%</span></div>
+    <div style="margin-top:14px;font-size:.78rem;color:rgba(255,255,255,.4);">* 위험도는 향후 12개월 이내 해당 리스크가 현실화될 확률 추정</div>
+  </div>
+</div>
+</section>
+
+<!-- SECTION 8: 감시해야 할 선행지표 -->
+<section>
+<div class="ctn">
+  <div class="fade-up">
+    <div class="sl">Leading Indicators</div>
+    <div class="st">사이클 전환 감지를 위한 10대 선행지표</div>
+    <div class="sd">이 지표들을 모니터링하면 다운턴을 미리 감지할 수 있습니다</div>
+  </div>
+  <div class="ind-g fade-up">
+    <div class="ind">
+      <div class="ind-i">📦</div>
+      <h4>OEM/유통 재고 수준</h4>
+      <p>역대 모든 피크에서 재고가 15-31주로 증가. 재고 8주 이상 돌파 시 경고 신호</p>
+      <div class="ind-stat"><span class="is-l">현재</span><span class="is-v" style="color:var(--neon);">2-4주 (안전)</span></div>
+    </div>
+    <div class="ind">
+      <div class="ind-i">💹</div>
+      <h4>DRAM 현물-계약 프리미엄</h4>
+      <p>현물이 계약가 대비 프리미엄이 줄어들면 수요 약화 신호. 마이너스 전환 시 위험</p>
+      <div class="ind-stat"><span class="is-l">현재</span><span class="is-v" style="color:var(--neon);">+76~172% (강세)</span></div>
+    </div>
+    <div class="ind">
+      <div class="ind-i">🏗️</div>
+      <h4>하이퍼스케일러 CapEx 가이던스</h4>
+      <p>분기 CapEx 가이던스가 전분기 대비 감소하면 핵심 경고. MS/Amazon/Google/Meta 실적 주시</p>
+      <div class="ind-stat"><span class="is-l">현재</span><span class="is-v" style="color:var(--neon);">YoY +60-90% (가속)</span></div>
+    </div>
+    <div class="ind">
+      <div class="ind-i">🟢</div>
+      <h4>NVIDIA 분기별 매출 성장</h4>
+      <p>현재 QoQ +20%. 한 자릿수로 감속 시 업종 전반 약세 선행 신호</p>
+      <div class="ind-stat"><span class="is-l">현재</span><span class="is-v" style="color:var(--neon);">QoQ +20% (강세)</span></div>
+    </div>
+    <div class="ind">
+      <div class="ind-i">⚖️</div>
+      <h4>장비 수주잔고비율 (Book-to-Bill)</h4>
+      <p>SEMI 월간 리포트 모니터링. 2개월 연속 1.0 미만이면 CapEx 축소 시작 신호</p>
+      <div class="ind-stat"><span class="is-l">현재</span><span class="is-v" style="color:var(--neon);">1.0 이상 (정상)</span></div>
+    </div>
+    <div class="ind">
+      <div class="ind-i">🏭</div>
+      <h4>TSMC 가동률</h4>
+      <p>첨단 노드(3nm, 5nm) 가동률 하락 감지 시 수요 약화 신호</p>
+      <div class="ind-stat"><span class="is-l">현재</span><span class="is-v" style="color:var(--neon);">최대 가동 (안전)</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECTION 9: 이번 사이클이 다른 이유 -->
+<section>
+<div class="ctn">
+  <div class="fade-up">
+    <div class="sl">Why This Time Is Different</div>
+    <div class="st">이번 사이클이 과거와 다른 5가지 이유</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr;gap:14px;" class="fade-up">
+    <div class="card" style="display:grid;grid-template-columns:60px 1fr;gap:16px;align-items:center;">
+      <div style="font-size:2rem;font-weight:900;color:var(--neon);text-align:center;">01</div>
+      <div><h4 style="font-size:.95rem;font-weight:700;color:var(--b);margin-bottom:4px;">AI 단일 수요 집중 — 전례 없는 구조</h4><p style="font-size:.8rem;color:rgba(255,255,255,.45);">AI/HPC 칩이 전체 반도체 매출의 ~50%를 차지하면서 유닛 볼륨으로는 0.2% 미만. 한 품목에 이렇게 가치가 집중된 적은 역사상 없었습니다.</p></div>
+    </div>
+    <div class="card" style="display:grid;grid-template-columns:60px 1fr;gap:16px;align-items:center;">
+      <div style="font-size:2rem;font-weight:900;color:var(--cyan);text-align:center;">02</div>
+      <div><h4 style="font-size:.95rem;font-weight:700;color:var(--b);margin-bottom:4px;">구조적 공급 재배치 — 단순 사이클이 아님</h4><p style="font-size:.8rem;color:rgba(255,255,255,.45);">메모리 생산 능력이 소비자 → AI로 영구적으로 재배치 중. HBM은 DDR5 대비 웨이퍼 3-4배 필요. 이전 사이클의 "수요 급증 → 공급 대응"과는 본질적으로 다릅니다.</p></div>
+    </div>
+    <div class="card" style="display:grid;grid-template-columns:60px 1fr;gap:16px;align-items:center;">
+      <div style="font-size:2rem;font-weight:900;color:var(--warn);text-align:center;">03</div>
+      <div><h4 style="font-size:.95rem;font-weight:700;color:var(--b);margin-bottom:4px;">전례 없는 수요 가시성 — 장기 계약 기반</h4><p style="font-size:.8rem;color:rgba(255,255,255,.45);">하이퍼스케일러 백로그 $1.1T+, 메모리 기업 다년 계약(NBM), 5년 SCA 등이 12-18개월 수요를 보장. 이전 사이클에서는 없던 수요 바닥(floor)이 형성되어 있습니다.</p></div>
+    </div>
+    <div class="card" style="display:grid;grid-template-columns:60px 1fr;gap:16px;align-items:center;">
+      <div style="font-size:2rem;font-weight:900;color:var(--purple);text-align:center;">04</div>
+      <div><h4 style="font-size:.95rem;font-weight:700;color:var(--b);margin-bottom:4px;">정부 보조금이라는 안전망</h4><p style="font-size:.8rem;color:rgba(255,255,255,.45);">CHIPS Act($52.7B), EU Chips Act(€80B+), 일본·한국 프로그램 등 정부 투자가 수요 바닥을 형성. 이전 다운사이클에는 존재하지 않았던 구조적 지지대.</p></div>
+    </div>
+    <div class="card" style="display:grid;grid-template-columns:60px 1fr;gap:16px;align-items:center;">
+      <div style="font-size:2rem;font-weight:900;color:var(--red);text-align:center;">05</div>
+      <div><h4 style="font-size:.95rem;font-weight:700;color:var(--b);margin-bottom:4px;">그러나 — "지연된 조정은 더 격렬하다"</h4><p style="font-size:.8rem;color:rgba(255,255,255,.45);">사이클이 구조적으로 연장될수록, 결국 조정이 올 때 그 강도는 비례적으로 더 강해집니다. 메모리 주식의 Bear Case에서 EPS 55-85% 하락이 가능한 이유입니다.</p></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- VERDICT -->
+<section>
+<div class="ctn">
+  <div class="verdict fade-up">
+    <div class="vl" style="color:var(--neon);">Final Verdict — Semiconductor Cycle Forecast</div>
+    <h2>사이클 피크까지 <span style="color:var(--cyan);">6~12개월</span> 남았을 가능성이 가장 높습니다</h2>
+    <p>확률 가중 피크 시점은 <strong>2027년 Q1~Q2</strong>입니다. 그러나 선행지표(재고 2-4주, HBM 부족, 백로그 $1.1T)가 "중반기"를 가리키고 있어, 사이클이 2027년 하반기 이후까지 연장될 가능성도 35%입니다. 핵심 변수는 하이퍼스케일러 AI CapEx의 지속 여부와 엔터프라이즈 AI ROI의 실현입니다. OEM 재고 수준이 8주를 돌파하거나, NVIDIA QoQ 성장이 한 자릿수로 감속하면 — 그때가 사이클 전환 신호입니다.</p>
+  </div>
+</div>
+</section>
+
+<div style="height:60px;"></div>
+
+<script>
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible');});},{threshold:.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+const bObs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting){el.target.querySelectorAll('.bf,.risk-fill').forEach(b=>{b.style.width=b.dataset.width+'%';});}});},{threshold:.2});
+document.querySelectorAll('.bt,.risk-bar').forEach(el=>bObs.observe(el.parentElement));
+</script>
+</body>
+</html>
